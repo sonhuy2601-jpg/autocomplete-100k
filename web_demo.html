@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kệ Sách · Tra cứu sách tiếng Việt</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ed743f'/%3E%3Cpath d='M5 7l11 4 11-4v15l-11 4-11-4z' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#192e40;--muted:#586977;--line:#dedfd9;--paper:#faf9f5;--accent:#e5612c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover{color:#ae4116}
+button:focus-visible{outline:3px solid #dd642e;outline-offset:3px}
+h1,h2,p{margin:0}
+[hidden]{display:none!important}
+svg{flex-shrink:0}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(960px,90%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+header .wrap,.tools,.summary,.line,.brand{display:flex;align-items:center}
+header .wrap,.tools,.summary,.line{justify-content:space-between}
+header .wrap{height:74px}
+.brand{gap:10px;font:bold 26px Georgia,"Times New Roman",serif;letter-spacing:-1px}
+#help{font-size:14px;font-weight:600;padding:8px 0 8px 12px}
+#help svg{width:18px}
+.hero{display:flex;align-items:center;justify-content:space-between;padding:28px 0 20px;gap:8px}
+h1{font:700 clamp(46px,5vw,64px)/1.13 Georgia,"Times New Roman",serif;letter-spacing:-2.4px}
+h1 span{position:relative;display:inline-block}
+h1 svg{position:absolute;bottom:-5px;left:0;width:103%;height:12px}
+.hero p{color:var(--muted);font-size:17px;margin-top:14px}
+.hero b{color:var(--ink);font-weight:600}
+.art{width:37%;height:auto;max-height:157px;align-self:flex-end}
+.search{background:white;border-radius:15px;display:flex;align-items:center;gap:16px;padding:0 20px;height:68px;border:1.5px solid #384c59;box-shadow:0 3px 0 #192e401f}
+.search:focus-within{outline:3px solid #f5c9b4;outline-offset:2px}
+.search>.icon{width:26px;height:26px;stroke-width:2}
+input{flex:1;min-width:0;padding:0;outline:0;background:none;font-size:21px;border:0;font-weight:500}
+input::placeholder{color:#768188;font-size:17px}
+#clear,.copy,#close{width:36px;height:36px;color:var(--muted);border-radius:8px}
+#clear:hover,.copy:hover,#close:hover{background:#eef0ed;color:var(--ink)}
+kbd{font:15px/26px Consolas,monospace;text-align:center;color:#69767c;border:1px solid var(--line);border-radius:5px;width:25px}
+.tools{gap:10px;margin:18px 0 34px;flex-wrap:wrap}
+.engines{display:flex;align-items:center;gap:7px}
+.engines button{font-size:14px;font-weight:600;border:1px solid #d9dcd9;border-radius:9px;padding:8px 14px;background:white}
+.engines button:hover{border-color:#adbaaf}
+.engines button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+.engines svg{width:17px;height:17px}
+#hint{font-size:14px;color:var(--muted);display:flex;align-items:center;gap:7px}
+#hint .icon{width:16px}
+.summary{justify-content:flex-start;gap:14px;padding:0 0 13px;border-bottom:1px solid #cbd0cc}
+h2{font-size:21px;line-height:1.35;font-weight:650;letter-spacing:-.5px}
+#speed{font-size:13px;display:inline-flex;align-items:center;gap:5px;color:#13614d;background:#e1f3e9;padding:3px 9px;border-radius:7px;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+#speed svg{height:15px;width:15px}
+#popTitle{margin-left:auto;margin-right:58px;font-size:13px;color:var(--muted);font-weight:500}
+ol{padding:0;margin:0 0 36px;list-style:none}
+li{display:flex;align-items:center;gap:19px;padding:14px 3px;border-bottom:1px solid var(--line)}
+.pick{flex:1;justify-content:flex-start;text-align:left;min-width:0;gap:18px}
+.cover{position:relative;flex:none;width:37px;height:50px;box-shadow:1px 2px 3px #1324332b;border-radius:2px 4px 4px 2px;background:var(--jacket);overflow:hidden}
+.cover:before{content:"";position:absolute;inset:0;border-left:3px solid #1a24342e;box-shadow:inset 1px 0 #fff5,inset 0 -3px #1626351c}
+.cover:after{content:"";position:absolute;left:9px;top:7px;width:19px;height:2px;background:#fff9;box-shadow:0 4px #fff6}
+.meta{min-width:0;display:grid;gap:3px}
+.title{font-weight:600;line-height:1.4;font-size:17px;overflow-wrap:anywhere}
+mark{background:#ffe1c7;color:inherit;border-radius:3px}
+small{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.pop{margin-left:auto;display:flex;align-items:center;gap:7px;justify-content:center;width:76px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.pop svg{width:17px;color:var(--accent)}
+.copy{flex:none}
+.copy .icon{width:18px}
+#empty{text-align:center;margin:48px 0;color:var(--muted);overflow-wrap:anywhere}
+#examples{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin:15px 0}
+#examples button,dialog button[data-q]{color:#a43c11;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+dialog{border:1px solid var(--line);border-radius:18px;max-width:min(460px,92vw);padding:24px;color:var(--ink);background:var(--paper)}
+dialog::backdrop{background:#192e4066}
+dialog p{margin:15px 0;font-size:15px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);border-radius:10px;padding:10px 20px;background:var(--ink);color:white;white-space:nowrap}
+@media(max-width:780px){
+  .hero{padding:26px 0 22px}.hero p{font-size:15px}.art{width:34%}
+  .tools{margin-bottom:22px}#hint{font-size:13px}
+}
+@media(max-width:600px){
+  header .wrap{height:60px}.brand{font-size:23px;gap:7px}.brand svg{width:33px}
+  #help{font-size:13px}.hero{position:relative;display:block;padding:28px 0 16px}
+  h1{font-size:clamp(33px,9vw,45px);letter-spacing:-1px}h1 svg{height:8px}
+  .art{width:41%;position:absolute;right:0;top:12px;max-height:72px}
+  .hero p{font-size:14px;margin-top:20px}
+  .search{height:56px;border-radius:12px;padding:0 12px;gap:10px}.search>.icon{width:21px}
+  input{font-size:18px}input::placeholder{font-size:15px}kbd{display:none}
+  .engines{width:100%;gap:5px}.engines button{padding:8px 2px;flex-grow:1;gap:4px;font-size:13px}
+  .engines svg{display:none}.tools{margin:14px 0 22px;gap:9px}
+  h2{font-size:18px}#popTitle{margin-right:0;font-size:12px}.summary{gap:8px;padding-bottom:10px}
+  #speed{font-size:12px;padding:3px 6px}
+  li{gap:7px;padding:12px 0}.pick{gap:10px}.title{font-size:15px}
+  .cover{width:32px;height:46px}.pop{font-size:13px;width:auto;gap:4px}.pop svg{width:14px}
+  .copy{width:30px}.copy .icon{width:16px}small{font-size:12px}
+}
+@media(max-width:360px){#popTitle{display:none}.engines button{font-size:12px}.copy{width:24px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></symbol>
+  <symbol id="clip" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+</defs></svg>
+<header><div class="wrap">
+  <div class="brand">
+    <svg viewBox="0 0 44 38" width="42" height="38" fill="none" stroke="#192e40" stroke-linejoin="round" stroke-width="2.2" aria-hidden="true">
+      <path d="M2 9q10-1 20 7Q32 8 42 9v23q-10-1-20 4-10-5-20-4Z" fill="#ed7842"/>
+      <path d="M6 4q9 0 16 7Q29 4 38 4v23q-8 0-16 7-8-7-16-7Z" fill="#fff9eb"/>
+      <path d="M22 11v23M11 11l6 3m-6 3 6 3m10-6 6-3m-6 9 6-3" stroke-linecap="round"/>
+    </svg>Kệ Sách
+  </div>
+  <button id="help"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.8Q12 12 12 14m0 3h.01"/></svg>Hướng dẫn</button>
+</div></header>
+<main class="wrap">
+<section class="hero">
+  <div>
+    <h1>Tìm <span>sách<svg viewBox="0 0 150 12" preserveAspectRatio="none" aria-hidden="true"><path fill="#ed7842" d="M1 8Q52-5 148 5q4 3-3 3Q64 4 3 12Z"/></svg></span></h1>
+    <p>Tra cứu nhanh trong <b>__BOOK_COUNT__</b> đầu sách tiếng Việt.</p>
+  </div>
+  <svg class="art" viewBox="0 0 360 158" aria-hidden="true" fill="none" stroke="#1d3746" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 145q171 4 344 0" stroke-width="3"/>
+    <path d="M38 151h53m15 0h10m151 0h44" stroke="#d6d4c7"/>
+    <!-- Leafy plant, behind the books -->
+    <g fill="#87b8a0">
+      <path d="M288 70Q266 27 304 5q9 40-16 65Z"/>
+      <path d="M296 73q2-35 45-41-5 30-45 41Z" fill="#559480"/>
+      <path d="M278 85q-41-4-41-43 36 3 41 43Z" fill="#74a58b"/>
+      <path d="M304 84q24-24 46 1-23 13-46-1Z"/>
+      <path d="M261 44q-23-9-17-31 23 6 17 31Z" fill="#b8ce88"/>
+      <path d="M288 106q-2-57 11-83m-8 71q4-24 34-49m-47 59q-1-25-29-47m44 45q14-21 40-19m-56-17-24-39" fill="none" stroke-width="1.7"/>
+    </g>
+    <path d="M258 100h62l-8 39q-1 6-8 6h-30q-6 0-7-6Z" fill="#df6d43"/>
+    <path d="M255 94q0-2 3-2h62q3 0 3 3v9h-68Z" fill="#f3955e"/>
+    <path d="M264 108h52" stroke="#b94a28" stroke-width="3"/>
+    <path d="m291 133 4-19m1 23 5-23m1 23 5-23" stroke="#984320" stroke-width="1.2"/>
+    <!-- Standing volumes -->
+    <rect x="38" y="44" width="27" height="101" rx="4" fill="#f69053"/>
+    <path d="M39 54h25m-25 4h25m-25 74h25m-25 4h25M52 69v32"/>
+    <path d="M48 74v27" stroke="#ffdfae" stroke-width="2.5"/>
+    <rect x="65" y="24" width="31" height="121" rx="4" fill="#2e6972"/>
+    <rect x="71" y="35" width="19" height="53" rx="2" fill="#fff3d5"/>
+    <path d="M78 43v36m5-36v27" stroke-width="1.5"/>
+    <path d="M66 127h28m-28 6h28" stroke="#f6c775" stroke-width="3"/>
+    <rect x="96" y="53" width="21" height="92" rx="3" fill="#ffcf72"/>
+    <path d="M97 62h19m-19 74h19m-10-61v33"/>
+    <g transform="rotate(-15 145 145)">
+      <rect x="144" y="33" width="27" height="112" rx="4" fill="#9ba9dc"/>
+      <path d="M145 43h25m-25 89h25m-25 5h25"/>
+      <path d="m158 54 6 8-6 8-6-8Z" fill="#ffefc3"/>
+      <path d="M158 81v30M153 81v22" stroke-width="1.6"/>
+    </g>
+    <!-- Stacked volumes with page edges -->
+    <path d="M172 120h111q10 0 10 12t-10 13H172q5-12 0-25Z" fill="#77b09b"/>
+    <path d="M174 125h97q7 0 7 7t-7 8h-97q3-8 0-15Z" fill="#fffae7"/>
+    <path d="M182 131h79m-63 4h68" stroke="#b5a88a" stroke-width="1.3"/>
+    <path d="M266 120h-94q-10 0-10-12t10-12h94l-3 12Z" fill="#ee7545"/>
+    <path d="M265 100h-85q-7 0-7 8t7 8h85l-2-8Z" fill="#fff8e3"/>
+    <path d="M258 106h-65m58 5h-68" stroke="#bdaf93" stroke-width="1.3"/>
+    <path d="M178 75h96q8 0 8 10t-8 11h-96q6-10 0-21Z" fill="#ffcb68"/>
+    <path d="M180 79h85q6 0 6 6t-6 7h-85q4-6 0-13Z" fill="#fff9e7"/>
+    <path d="M188 85h73" stroke="#b4a68d" stroke-width="1.5"/>
+    <path d="M207 86h11v23l-6-5-5 5Z" fill="#e8663b"/>
+    <g fill="#fabf56" stroke-width="1.6">
+      <path d="M198 23q1 15 13 16-12 1-13 16-2-15-13-16 11-1 13-16Z"/>
+      <path d="M21 75q0 8 7 9-7 2-7 9-1-7-7-9 6-1 7-9Z"/>
+    </g>
+    <path d="M34 31l-6-7m18 3-1-10m-18 24-9-3m200 16v10m-5-5h10" stroke="#e57943" stroke-width="3"/>
+  </svg>
+</section>
+<div class="search" role="search">
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+  <input id="query" aria-label="Tìm theo tên sách" placeholder="Nhập tên sách có dấu hoặc không dấu" value="Lập trình" autocomplete="off" maxlength="160" spellcheck="false">
+  <button id="clear" title="Xóa từ khóa" aria-label="Xóa từ khóa"><svg class="icon"><use href="#x"/></svg></button>
+  <kbd title="Nhấn / để tìm kiếm">/</kbd>
+</div>
+<div class="tools">
+  <div class="engines" role="group" aria-label="Bộ tìm kiếm">
+    <button data-engine="trie" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v4M5 16v-4h14v4"/></svg>Trie</button>
+    <button data-engine="sqlite" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>SQLite B-Tree</button>
+    <button data-engine="hash" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24"><path d="M10 3 6 21M18 3l-4 18M4 9h17M3 15h17"/></svg>Hash Table</button>
+    <button data-engine="fts5" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24"><path d="M3 5h18M3 11h8m-8 6h6m10 0 3 4"/><circle cx="16" cy="14" r="4"/></svg>FTS5</button>
+  </div>
+  <div id="hint"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9h.01"/></svg><span>Tìm từ đầu tên sách</span></div>
+</div>
+<section aria-label="Kết quả">
+  <div class="summary">
+    <h2 id="status" aria-live="polite">Đang tìm…</h2>
+    <span id="speed" title="Thời gian truy vấn trên máy chủ" hidden><svg class="icon" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7Z"/></svg><span></span></span>
+    <span id="popTitle" hidden>Độ phổ biến</span>
+  </div>
+  <ol id="list"></ol>
+  <div id="empty" hidden>
+    <p id="message"></p>
+    <div id="examples">
+      <button data-q="Lập trình">Lập trình</button><button data-q="Đắc nhân">Đắc nhân</button>
+      <button data-q="Python" data-mode="fts5">Python · FTS5</button>
+    </div>
+    <button id="retry" hidden>Thử lại</button>
+  </div>
+</section>
+<template id="book">
+  <li>
+    <button class="pick" title="Tìm theo tên này">
+      <span class="cover" aria-hidden="true"></span><span class="meta"><span class="title"></span><small></small></span>
+    </button>
+    <span class="pop" title="Điểm phổ biến"><svg class="icon" viewBox="0 0 20 20" style="stroke-width:3"><path d="M4 16v-4m6 4V8m6 8V3"/></svg></span>
+    <button class="copy" title="Sao chép tên sách"><svg class="icon"><use href="#clip"/></svg></button>
+  </li>
+</template>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="line"><h2 id="guideTitle">Cách tìm sách</h2><button id="close" aria-label="Đóng"><svg class="icon"><use href="#x"/></svg></button></div>
+  <p>Gõ có dấu hoặc không dấu. Nhấn <b>/</b> để chọn ô tìm kiếm, <b>Esc</b> để xóa từ khóa.</p>
+  <p><b>Trie, SQLite B-Tree và Hash Table</b> tìm từ đầu tên sách. Thử <button data-q="lap trinh">lap trinh</button> và đổi bộ tìm kiếm để so sánh tốc độ.</p>
+  <p><b>FTS5</b> tìm cụm từ ở bất kỳ vị trí nào trong tên sách. Thử <button data-q="Python" data-mode="fts5">Python</button> hoặc <button data-q="du lieu" data-mode="fts5">du lieu</button>.</p>
+  <p>Danh mục gồm __BOOK_COUNT__ đầu sách mẫu. Mỗi lần tìm hiển thị tối đa 10 gợi ý theo điểm phổ biến giảm dần.</p>
+  <p>Chỉ số <b>ms</b> là thời gian máy chủ tìm sách, chưa tính thời gian truyền dữ liệu và hiển thị.</p>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+const $ = sel => document.querySelector(sel);
+const input = $('#query'), list = $('#list'), guide = $('#guide');
+const modes = document.querySelectorAll('[data-engine]');
+let engine = 'trie', revision = 0, timer, toastTimer;
+const jackets = [
+  'radial-gradient(circle at 64% 68%,#f9cb69 0 18%,transparent 19%),linear-gradient(140deg,#224f67 60%,#39877f 60%)',
+  'linear-gradient(50deg,#aa3825 34%,transparent 35%),linear-gradient(-38deg,#ffe1a5 40%,#ed7541 41%)',
+  'repeating-radial-gradient(ellipse at 100% 100%,#2e655d 0 5px,#94c39b 6px 8px)',
+  'radial-gradient(circle at 40% 80%,#ece4ff 0 24%,transparent 25%),linear-gradient(-52deg,#33488b 40%,#828ecb 41%)',
+  'linear-gradient(126deg,transparent 54%,#2f596d 55% 69%,transparent 70%),linear-gradient(48deg,#a63d2a 41%,#dfa039 42%)',
+  'radial-gradient(ellipse at 100% 90%,#f9b695 0 31%,transparent 32%),linear-gradient(135deg,#883b4b 56%,#ce6262 56%)'
+];
+
+function fold(text) {
+  return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ','d');
+}
+
+function renderBook(book, index, query) {
+  const row = $('#book').content.firstElementChild.cloneNode(true);
+  const title = row.querySelector('.title');
+  const needle = fold(query).replace(/\s+/g, ' ');
+  const pos = fold(book.title).indexOf(needle);
+  if (pos < 0 || !needle) {
+    title.textContent = book.title;
+  } else {
+    const mark = document.createElement('mark');
+    mark.textContent = book.title.slice(pos, pos + needle.length);
+    title.append(book.title.slice(0, pos), mark, book.title.slice(pos + needle.length));
+  }
+  row.querySelector('.cover').style.setProperty('--jacket', jackets[index % jackets.length]);
+  row.querySelector('small').textContent = 'Mã sách ' + String(book.id).padStart(6, '0');
+  row.querySelector('.pop').append(book.popularity);
+  row.querySelector('.pick').onclick = () => choose(book.title, engine);
+  const copy = row.querySelector('.copy');
+  copy.setAttribute('aria-label', 'Sao chép ' + book.title);
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(book.title);
+      $('#toast').textContent = 'Đã sao chép tên sách';
+    } catch {
+      $('#toast').textContent = 'Không thể sao chép';
+    }
+    $('#toast').hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => $('#toast').hidden = true, 1700);
+  };
+  list.append(row);
+}
+
+function showMessage(status, message, error = false) {
+  $('#status').textContent = status;
+  $('#empty').hidden = false;
+  $('#message').textContent = message;
+  $('#examples').hidden = error;
+  $('#retry').hidden = !error;
+}
+
+function search(delay = 0) {
+  const current = ++revision;
+  clearTimeout(timer);
+  const q = input.value.trim();
+  $('#clear').hidden = !input.value;
+  $('#speed').hidden = $('#popTitle').hidden = $('#empty').hidden = true;
+  list.replaceChildren();
+  if (!q) {
+    showMessage('Tìm sách theo tên', 'Nhập từ khóa hoặc thử một gợi ý bên dưới.');
+    return;
+  }
+  $('#status').textContent = 'Đang tìm…';
+  timer = setTimeout(async () => {
+    try {
+      const response = await fetch('/api/suggest?' + new URLSearchParams({q, engine}));
+      if (!response.ok) throw Error();
+      const data = await response.json();
+      if (current !== revision) return;
+      $('#speed span').textContent = data.latency_ms.toLocaleString('vi-VN',
+        {minimumFractionDigits: 3, maximumFractionDigits: 4}) + ' ms';
+      $('#speed').hidden = false;
+      if (!data.results.length) {
+        showMessage('Không có kết quả', engine === 'fts5'
+          ? 'Thử một cụm từ ngắn hơn.' : 'Chọn FTS5 để tìm từ ở giữa tên sách.');
+        return;
+      }
+      $('#status').textContent = data.results.length + ' gợi ý';
+      $('#popTitle').hidden = false;
+      data.results.forEach((book, index) => renderBook(book, index, q));
+    } catch {
+      if (current === revision) showMessage('Chưa tải được gợi ý', 'Kiểm tra máy chủ rồi thử lại.', true);
+    }
+  }, delay);
+}
+
+function choose(text, name) {
+  engine = name;
+  input.value = text;
+  modes.forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.engine === engine));
+  $('#hint span').textContent = engine === 'fts5' ? 'Tìm từ ở mọi vị trí trong tên sách' : 'Tìm từ đầu tên sách';
+  search();
+}
+
+input.oninput = () => search(140);
+$('#clear').onclick = () => { choose('', engine); input.focus(); };
+$('#retry').onclick = () => search();
+modes.forEach(btn => btn.onclick = () => choose(input.value, btn.dataset.engine));
+$('#help').onclick = () => guide.showModal();
+$('#close').onclick = () => guide.close();
+document.querySelectorAll('[data-q]').forEach(btn => btn.onclick = () => {
+  guide.close();
+  choose(btn.dataset.q, btn.dataset.mode || 'trie');
+});
+document.addEventListener('keydown', event => {
+  if (guide.open || event.isComposing) return;
+  if (event.key === '/' && document.activeElement !== input && !event.ctrlKey && !event.metaKey) {
+    event.preventDefault();
+    input.select();
+  } else if (event.key === 'Escape' && document.activeElement === input) {
+    $('#clear').click();
+  }
+});
+search();
+</script>
+</body>
+</html>
